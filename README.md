@@ -25,7 +25,7 @@ assets/
   icons/          ← ikon layanan
 ```
 
-Warna dari Design Guide: Green `#628B86`, Amaranth Red `#DC1F2E`, Platinum `#F5F5F5`, Gainsboro `#E5E7E6`, Eerie Black `#1A1A1A`. Font: Nunito (UI) & Montserrat (wordmark).
+Warna dari Design Guide: Steel Teal `#618985`, Amaranth Red `#D91F2C`, Eerie Black `#221F1F`, Platinum `#F5F5F5`, Gainsboro `#E5E7E6` (sesuai dokumen Logo Philosophy). Font UI: Nunito. Logo & wordmark (Varela Round dengan huruf C modifikasi) dipakai sebagai SVG asli di `assets/img/logo-mark.svg` dan `assets/img/logo-wordmark.svg`.
 
 ## Menjalankan secara lokal
 
