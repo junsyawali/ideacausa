@@ -33,11 +33,13 @@
 
   /* ---------- Data menu Jelajahi ---------- */
   const EXPLORE = [
-    { href: "assessment.html", t: "Assessment / Asesmen Psikologi", d: "Instrumen tes tervalidasi untuk memetakan kompetensi, kepribadian, dan potensi individu maupun organisasi.", c: "Lihat program asesmen" },
-    { href: "training.html", t: "Training / Learning Management System (LMS)", d: "Program pelatihan dan lokakarya berbasis riset perilaku, dirancang untuk menghasilkan perubahan yang terukur, bukan sekadar sertifikat.", c: "Lihat program pelatihan" },
-    { href: "consulting.html", t: "Consulting / Konsultasi Organisasi", d: "Pendampingan strategis budaya kerja, struktur organisasi, dan pengembangan SDM berbasis data.", c: "Lihat layanan konsultasi" },
-    { href: "jurnal.html", t: "Jurnal Ilmiah", d: "Publikasi riset psikologi, pendidikan, dan konseling yang telah ditelaah rekan sejawat.", c: "Jelajahi jurnal" },
+    { href: "assessment.html", t: "Assessment / Asesmen Psikologis", d: "Tes kesiapan sekolah, pemetaan potensi, bakat, minat, dan arah karier, hingga seleksi dan pengembangan pegawai.", c: "Lihat detail Assessment" },
+    { href: "consulting.html", t: "Consulting / Konseling & Konsultasi", d: "Konseling individu, keluarga, dan kelompok, konsultasi organisasi, serta hipnoterapi dan NLP.", c: "Lihat detail Consulting" },
+    { href: "training.html", t: "Training / Pelatihan & Sertifikasi", d: "Sertifikasi C.H., C.Ht., dan Neo-NLP Practitioner, serta pelatihan growth mindset, parenting, kependidikan, riset, dan publikasi.", c: "Lihat detail Training" },
+    { href: "jurnal.html", t: "Jurnal Ilmiah", d: "Publikasi riset psikologi, pendidikan, dan konseling.", c: "Jelajahi jurnal" },
   ];
+  const WA = "6287821268833";
+  const EMAIL = "ideacausa@gmail.com";
 
   /* ---------- Header ---------- */
   function renderHeader(el) {
@@ -80,7 +82,11 @@
         <div class="nav">${left}${center}${right}</div>
         <div class="mobile-menu" data-mobile-menu>
           <a href="index.html">Beranda</a>
+          <a href="index.html#tentang">Tentang</a>
           ${EXPLORE.map(e => `<a href="${e.href}">${e.t.split(" / ")[0]}</a>`).join("")}
+          <a href="index.html#profil">Profil</a>
+          <a href="index.html#tim">Tim</a>
+          <a href="index.html#faq">FAQ</a>
           <a href="assessment.html#program" class="text-red">For Corporate</a>
           <hr>
           <a href="#kontak">Kontak</a>
@@ -99,7 +105,7 @@
         <div class="footer__grid">
           <div class="footer__about">
             ${brandLockup()}
-            <p>Pusat Asesmen, Konsultasi &amp; Riset Psikologi.</p>
+            <p>Mitra strategis tepercaya untuk assessment, consulting, dan training pengembangan SDM di Indonesia.</p>
             <h5>Ikuti Kami</h5>
             <div class="socials">
               <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">${I.tiktok}</a>
@@ -113,7 +119,7 @@
           </div>
           <div class="footer__col">
             <h4>Lembaga</h4>
-            <ul><li><a href="index.html#tentang">Tentang Kami</a></li><li><a href="index.html#galeri">Galeri</a></li></ul>
+            <ul><li><a href="index.html#tentang">Tentang Kami</a></li><li><a href="index.html#profil">Profil</a></li><li><a href="index.html#tim">Tim</a></li><li><a href="index.html#galeri">Galeri</a></li><li><a href="index.html#faq">FAQ</a></li></ul>
           </div>
           <div class="footer__col footer__news">
             <h4>Kabar Riset</h4>
@@ -126,13 +132,13 @@
           <div class="footer__contact">
             <h4>Hubungi Kami</h4>
             <div class="footer__contact-grid">
-              <a href="mailto:ideacausaxxx@gmail.com">@Ideacausaxxx@gmail.com</a><span>Senin - Jumat: 08:00 - 17:00</span>
-              <a href="tel:+6282222222222">+ 62 822 2222 2222</a><span>Sabtu - Minggu: 09:00 - 14:00</span>
+              <a href="https://wa.me/${WA}" target="_blank" rel="noopener">+62 878-2126-8833</a><span>Senin – Jumat: 08.00 – 16.00 WIB</span>
+              <a href="mailto:${EMAIL}">${EMAIL}</a><span></span>
             </div>
-            <address>Jl. Sentral No.74, Cibabat, Kec. Cimahi Utara, Kota Cimahi, Jawa Barat</address>
+            <address><a href="https://maps.google.com/?q=Jl.+Sentral+No.74+Cibabat+Cimahi+Utara" target="_blank" rel="noopener">Jl. Sentral No.74, Cibabat, Kec. Cimahi Utara, Kota Cimahi, Jawa Barat 40513</a></address>
           </div>
         </div>
-        <div class="footer__bottom">© ${new Date().getFullYear()} IdeaCausa. Seluruh hak cipta dilindungi.</div>
+        <div class="footer__bottom">© ${new Date().getFullYear()} IdeaCausa. Hak cipta dilindungi.</div>
       </div>`;
   }
 
@@ -206,7 +212,7 @@
       <div class="modal__box modal__box--md">
         <button class="modal__close" data-close aria-label="Tutup">${I.close}</button>
         <h2 id="consult-title" style="text-align:center;font-size:28px;margin:6px 0 30px">Formulir Konsultasi</h2>
-        ${consultFields("Apa yang perlu kami ketahui", "Write something here......")}
+        ${consultFields("Ceritakan kebutuhan Anda", "Tuliskan pertanyaan atau kebutuhan Anda…")}
       </div>
     </div>
     <div class="toast" role="status" aria-live="polite"></div>`;
@@ -217,13 +223,17 @@
     return `
       <form data-form="consult" novalidate>
         <div class="form-row">
-          <div class="field"><label>Nama Depan</label><input class="input" name="first" placeholder="John" required><div class="field-error">Wajib diisi.</div></div>
-          <div class="field"><label>Nama Belakang</label><input class="input" name="last" placeholder="Doe"></div>
+          <div class="field"><label>Nama Depan</label><input class="input" name="first" placeholder="Nama depan" required><div class="field-error">Wajib diisi.</div></div>
+          <div class="field"><label>Nama Belakang</label><input class="input" name="last" placeholder="Nama belakang"></div>
         </div>
-        <div class="field"><label>Nama Perusahaan / Instansi</label><input class="input" name="company" placeholder="Company Name" required><div class="field-error">Wajib diisi.</div></div>
-        <div class="field"><label>Email Perusahaan</label><input class="input" type="email" name="email" placeholder="companyname@gmail.com" required><div class="field-error">Masukkan email yang valid.</div></div>
+        <div class="field"><label>Instansi / Sekolah / Perusahaan <em>opsional</em></label><input class="input" name="company" placeholder="Kosongkan jika untuk pribadi"></div>
+        <div class="field"><label>Email</label><input class="input" type="email" name="email" placeholder="nama@email.com" required><div class="field-error">Masukkan email yang valid.</div></div>
+        <div class="field"><label>Layanan yang dibutuhkan</label>
+          <select class="input" name="service">
+            <option>Belum tahu, mohon dibantu</option><option>Assessment</option><option>Consulting</option><option>Training</option>
+          </select></div>
         <div class="field"><label>${lastLabel}</label><textarea class="input" name="message" placeholder="${lastPh}"></textarea></div>
-        <div class="form-actions"><button class="btn btn--primary" type="submit">Kirim Permintaan</button></div>
+        <div class="form-actions"><button class="btn btn--primary" type="submit">Kirim via WhatsApp</button></div>
       </form>`;
   }
   window.IdeaCausa = { consultFields };
@@ -295,6 +305,21 @@
     }
     if (!ok) { const first = form.querySelector(".is-invalid"); first && first.focus(); return; }
 
+    if (type === "consult") {
+      const v = (n) => (form.querySelector(`[name="${n}"]`) || {}).value || "";
+      const text = [
+        "Halo IdeaCausa, saya ingin berkonsultasi.",
+        `Nama: ${(v("first") + " " + v("last")).trim()}`,
+        v("company") && `Instansi: ${v("company")}`,
+        `Email: ${v("email")}`,
+        `Layanan: ${v("service")}`,
+        v("message") && `Pesan: ${v("message")}`,
+      ].filter(Boolean).join("\n");
+      window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      form.reset(); closeAll();
+      toast("Membuka WhatsApp… Kirim pesannya agar tim kami dapat membalas.");
+      return;
+    }
     const btn = form.querySelector('[type="submit"]');
     const label = btn.textContent;
     btn.disabled = true; btn.textContent = "Memproses…";
@@ -305,7 +330,6 @@
       const msg = {
         login: "Berhasil masuk (mode prototipe).",
         register: "Akun berhasil dibuat! Silakan cek email untuk verifikasi (mode prototipe).",
-        consult: "Permintaan konsultasi terkirim. Tim kami akan menghubungi Anda dalam 1×24 jam.",
       }[type] || "Terkirim.";
       if (type !== "consult-inline") closeAll();
       toast(msg);
